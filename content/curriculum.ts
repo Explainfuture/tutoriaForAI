@@ -175,8 +175,14 @@ export const curriculumModules: CurriculumModule[] = [
     id: "rag",
     index: "08",
     title: "RAG 与知识增强",
-    description: "讲清楚为什么模型需要外部知识，以及系统如何检索、切块、记忆再生成。",
+    description: "先补足 Embedding、检索和排序这些前置能力，再讲 RAG、切块、记忆和知识增强系统。",
     chapters: [
+      {
+        title: "学 RAG 前，为什么要先懂 Embedding、向量相似度和检索",
+        description: "先把 RAG 依赖的表示与检索基础串起来。",
+        status: "ready",
+        slug: ["rag", "why-rag-requires-embedding-and-retrieval"],
+      },
       {
         title: "RAG 是什么",
         description: "从问题背景到完整流程一次讲透。",
@@ -233,13 +239,19 @@ export const curriculumModules: CurriculumModule[] = [
     id: "applications",
     index: "10",
     title: "应用与工程视角",
-    description: "把模型、检索、工具、前端和业务流程串成完整产品图，也看清 GPT 到 Agent 的能力跃迁。",
+    description: "把模型、检索、工具、前端和业务流程串成完整产品图，也用当下主流产品形态把课程内容接回现实。",
     chapters: [
       {
         title: "训练、微调、Prompt、RAG、记忆，分别改的到底是什么",
         description: "先把几种最容易混淆的增强方式边界讲清。",
         status: "ready",
         slug: ["applications", "what-training-finetuning-prompt-rag-memory-change"],
+      },
+      {
+        title: "今天主流 AI 产品是怎么组成的：从豆包、ChatGPT 类产品看系统分层",
+        description: "把这两年最常见的产品能力拆回背后的系统结构。",
+        status: "ready",
+        slug: ["applications", "modern-ai-product-systems"],
       },
       {
         title: "从 GPT 时代到 Agent 时代，AI 应用能力是怎么一步步长出来的",
@@ -274,3 +286,4 @@ export const curriculumModules: CurriculumModule[] = [
     ],
   },
 ];
+

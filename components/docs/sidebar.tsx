@@ -51,7 +51,11 @@ export function DocsSidebar({ currentSlug }: DocsSidebarProps) {
           );
 
           return (
-            <details key={module.id} open={isCurrentModule || module.index === "01"} className="group border-t border-[color:var(--border)] pt-4">
+            <details
+              key={module.id}
+              open={isCurrentModule ? true : undefined}
+              className="group border-t border-[color:var(--border)] pt-4"
+            >
               <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold text-[color:var(--text)] transition hover:bg-[color:var(--surface-muted)]">
                 <span>{module.title}</span>
                 <span className="text-xs text-[color:var(--muted)] transition-transform group-open:rotate-90">›</span>

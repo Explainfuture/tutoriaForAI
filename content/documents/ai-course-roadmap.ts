@@ -121,7 +121,7 @@ export const studyRoadmapDocument: DocumentPage = {
             },
             {
               title: "工程落地路径",
-              description: "如果你更关心做产品，可重点读“训练 vs 微调 vs Prompt vs RAG vs 记忆”“什么时候微调，什么时候做 RAG”“工作流 vs Agent”“AI 产品技术栈”。",
+              description: "如果你更关心做产品，可重点读“训练 vs 微调 vs Prompt vs RAG vs 记忆”“今天主流 AI 产品是怎么组成的”“什么时候微调，什么时候做 RAG”“工作流 vs Agent”“AI 产品技术栈”。",
             },
           ],
         },
@@ -177,3 +177,4 @@ export const studyRoadmapDocument: DocumentPage = {
     { title: "从 GPT 时代到 Agent 时代，AI 应用能力是怎么一步步长出来的", slug: ["applications", "gpt-to-agent-era"] },
   ],
 };
+

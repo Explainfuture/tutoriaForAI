@@ -39,7 +39,10 @@ export default async function DocPage({ params }: DocPageProps) {
   }
 
   const currentModule = getModuleById(document.moduleId);
-  const tocItems = document.sections.map((section) => ({ id: section.id, title: section.title }));
+  const tocItems = [
+    ...document.sections.map((section) => ({ id: section.id, title: section.title })),
+    ...(document.sources?.length ? [{ id: "sources", title: "研究来源" }] : []),
+  ];
   const { previous, next, index, total } = getAdjacentDocuments(slug);
 
   return (

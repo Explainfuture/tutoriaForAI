@@ -5,17 +5,18 @@ export const trainingProcessDocument: DocumentPage = {
   moduleId: "training",
   title: "训练到底在训练什么，模型其实是在不断改参数",
   summary:
-    "训练不是把知识整段塞进模型，而是让模型在大量样本上不断预测、比较误差、回传梯度，再微调参数。",
+    "训练不是把知识整段塞进模型，而是让模型在大量样本上不断预测、比较误差、回传梯度，再微调参数。真正学到的不是一条条显式规则，而是参数里的统计偏好。",
   description:
-    "理解训练过程的关键，不是记术语，而是抓住“预测 - 看错多少 - 调整参数”这条主线。",
-  readingTime: "9 分钟",
+    "理解训练过程的关键，不是记术语，而是抓住“预测 - 看错多少 - 算出该往哪边调 - 更新参数”这条主线。你一旦把这条循环看清，后面的预训练、微调和优化方法都会连起来。",
+  readingTime: "11 分钟",
   level: "入门",
   order: 6,
-  prerequisites: ["建议先读神经网络、层与参数。"],
+  prerequisites: ["建议先读神经网络、层与参数，以及损失函数、导数与梯度。"],
   outcomes: [
     "知道训练在优化的是参数，而不是直接存一条条规则。",
     "理解损失函数是在衡量当前预测错了多少。",
     "能用一条循环解释前向、反向和更新。",
+    "理解 batch、epoch、学习率为什么会影响训练结果。",
   ],
   takeaway: "训练的核心不是背答案，而是让参数逐步朝更低损失的方向移动。",
   sections: [
@@ -64,6 +65,29 @@ export const trainingProcessDocument: DocumentPage = {
       ],
     },
     {
+      id: "batches-and-epochs",
+      title: "为什么训练要分 batch、epoch 和很多次迭代",
+      summary: "因为真实训练不可能每一步都把全数据完整算一遍。",
+      blocks: [
+        {
+          type: "cards",
+          title: "三个经常一起出现的词",
+          items: [
+            { title: "样本", description: "一条训练数据，比如一句文本或一个问答样例。" },
+            { title: "Batch", description: "一次参数更新前拿来一起计算的一小批样本。" },
+            { title: "Epoch", description: "把整个训练集大致看完一轮。" },
+            { title: "Iteration", description: "完成一次 batch 前向、反向和更新。" },
+          ],
+        },
+        {
+          type: "paragraph",
+          content: [
+            "批量训练的好处是更适合并行计算，也能让梯度估计更稳定。但 batch 太大、学习率太高、数据太乱，都会让训练变得不稳定。很多训练技巧，本质上都在解决“如何让这个循环更稳、更快、更不容易跑偏”。",
+          ],
+        },
+      ],
+    },
+    {
       id: "why-training-takes-so-long",
       title: "为什么训练这么耗时耗钱",
       summary: "因为这个循环要在海量数据和海量参数上反复执行。",
@@ -74,7 +98,8 @@ export const trainingProcessDocument: DocumentPage = {
             "参数很多，每次更新都要做大规模矩阵运算。",
             "数据很多，要让模型见到足够广泛的模式。",
             "训练不是一次就好，需要很多轮迭代。",
-            "为了稳定训练，还要控制学习率、批大小、优化器等超参数。",
+            "为了稳定训练，还要控制学习率、批大小、优化器和混合精度等工程细节。",
+            "模型越大，通信、显存、容错和并行调度这些系统成本也会快速上升。",
           ],
         },
       ],
@@ -90,12 +115,26 @@ export const trainingProcessDocument: DocumentPage = {
       answer: ["在训练集上更低通常是好信号，但如果泛化变差，也可能是过拟合。"],
     },
     {
-      question: "这一页后面接什么？",
-      answer: ["建议继续读预训练与后训练，理解模型为什么先学通用语言，再学更像人类偏好的回答方式。"],
+      question: "为什么训练好几轮后还可能学坏？",
+      answer: ["因为优化目标不只受数据和模型影响，还受学习率、样本分布、正则化和过拟合影响。训练久不一定就更好。"],
     },
   ],
   related: [
     { title: "预训练与后训练是什么", slug: ["training", "pretraining-and-post-training"] },
-    { title: "神经网络、层与参数是什么", slug: ["architecture", "neural-network-layers-parameters"] },
+    { title: "损失函数、导数与梯度", slug: ["math", "loss-derivatives-and-gradients"] },
+  ],
+  sources: [
+    {
+      title: "Deep Learning",
+      href: "https://www.deeplearningbook.org/",
+      kind: "official",
+      note: "训练、优化、反向传播和泛化的经典基础资料。",
+    },
+    {
+      title: "Scaling Laws for Neural Language Models",
+      href: "https://arxiv.org/abs/2001.08361",
+      kind: "paper",
+      note: "说明模型规模、数据量和训练计算之间的关系，帮助理解为什么训练成本会急速上升。",
+    },
   ],
 };

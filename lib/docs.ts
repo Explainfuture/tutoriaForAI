@@ -1,5 +1,6 @@
 ﻿import { studyRoadmapDocument } from "@/content/documents/ai-course-roadmap";
 import { curriculumModules } from "@/content/curriculum";
+import { enrichDocument } from "@/content/document-enrichments";
 import { productTechStackDocument } from "@/content/documents/ai-product-tech-stack";
 import { attentionTransformerDocument } from "@/content/documents/attention-and-transformer";
 import { applicationsDocument } from "@/content/documents/chatbot-copilot-agent-rag";
@@ -16,10 +17,12 @@ import { inferenceDocument } from "@/content/documents/inference-context-and-sam
 import { gradientBasicsDocument } from "@/content/documents/loss-derivatives-and-gradients";
 import { memorySystemsDocument } from "@/content/documents/memory-in-ai-systems";
 import { evaluationDocument } from "@/content/documents/model-evaluation-hallucination-cost";
+import { modernAiProductSystemsDocument } from "@/content/documents/modern-ai-product-systems";
 import { neuralNetworkDocument } from "@/content/documents/neural-network-layers-parameters";
 import { nextTokenCapabilitiesDocument } from "@/content/documents/next-token-capabilities";
 import { pretrainingDocument } from "@/content/documents/pretraining-and-posttraining";
 import { probabilityDocument } from "@/content/documents/probability-statistics-uncertainty";
+import { ragPrerequisitesDocument } from "@/content/documents/rag-prerequisites";
 import { postTrainingMethodsDocument } from "@/content/documents/sft-rlhf-dpo";
 import { capabilityBoundaryDocument } from "@/content/documents/training-finetuning-prompt-rag-memory";
 import { tokensDocument } from "@/content/documents/tokens-and-tokenization";
@@ -53,6 +56,7 @@ export const readyDocuments: DocumentPage[] = [
   inferenceDocument,
   contextEngineeringDocument,
   answerVariationDocument,
+  ragPrerequisitesDocument,
   ragDocument,
   vectorDatabaseDocument,
   chunkingDocument,
@@ -61,12 +65,13 @@ export const readyDocuments: DocumentPage[] = [
   evaluationDocument,
   evaluatingAiSystemsDocument,
   capabilityBoundaryDocument,
+  modernAiProductSystemsDocument,
   gptToAgentDocument,
   applicationsDocument,
   toolUseDocument,
   workflowVsAgentDocument,
   productTechStackDocument,
-];
+].map(enrichDocument);
 
 const documentMap = new Map(
   readyDocuments.map((document) => [document.slug.join("/"), document]),

@@ -1,7 +1,14 @@
 ﻿import Link from "next/link";
 
 import { ConceptVisual } from "@/components/docs/concept-visuals";
-import type { CalloutTone, DocumentBlock, DocumentFaq, DocumentPage } from "@/content/schema";
+import type {
+  CalloutTone,
+  DocumentBlock,
+  DocumentFaq,
+  DocumentPage,
+  DocumentSource,
+  DocumentSourceKind,
+} from "@/content/schema";
 import { getDocumentPath } from "@/lib/docs";
 
 const toneStyles: Record<CalloutTone, string> = {
@@ -9,6 +16,13 @@ const toneStyles: Record<CalloutTone, string> = {
   tip: "border-[color:var(--accent)] bg-[color:var(--accent-soft)]",
   warning: "border-[color:var(--secondary)] bg-[color:var(--secondary-soft)]",
   definition: "border-[color:var(--border-strong)] bg-[color:var(--surface)]",
+};
+
+const sourceKindLabels: Record<DocumentSourceKind, string> = {
+  paper: "Research Paper",
+  survey: "Survey",
+  official: "Official Doc",
+  benchmark: "Benchmark",
 };
 
 function BlockTitle({ title }: { title?: string }) {
@@ -214,6 +228,35 @@ function FaqList({ faq }: { faq: DocumentFaq[] }) {
   );
 }
 
+function SourceList({ sources }: { sources: DocumentSource[] }) {
+  return (
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {sources.map((source) => (
+        <a
+          key={source.href}
+          href={source.href}
+          target="_blank"
+          rel="noreferrer"
+          className="surface-card rounded-[24px] p-5 transition hover:-translate-y-0.5"
+        >
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--accent-strong)]">
+            {sourceKindLabels[source.kind]}
+          </div>
+          <div className="mt-3 text-base font-semibold text-[color:var(--text)]">
+            {source.title}
+          </div>
+          <p className="mt-3 text-sm leading-7 text-[color:var(--muted)]">
+            {source.note}
+          </p>
+          <div className="mt-4 text-sm text-[color:var(--accent-strong)]">
+            查看来源 →
+          </div>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function DocumentRenderer({ document }: { document: DocumentPage }) {
   return (
     <div className="space-y-10">
@@ -232,6 +275,21 @@ export function DocumentRenderer({ document }: { document: DocumentPage }) {
           <div className="space-y-8">{section.blocks.map((block, index) => renderBlock(block, index))}</div>
         </section>
       ))}
+
+      {document.sources?.length ? (
+        <section id="sources" className="max-w-4xl rounded-[28px] border border-[color:var(--border)] bg-[color:var(--surface)] px-6 py-8 md:px-8">
+          <div className="eyebrow">Sources</div>
+          <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[color:var(--text)] md:text-3xl">
+            研究来源
+          </h2>
+          <p className="mt-3 max-w-3xl text-base leading-8 text-[color:var(--muted)]">
+            这一页的关键结构和判断，优先来自论文或官方资料，而不是二手转述。
+          </p>
+          <div className="mt-8">
+            <SourceList sources={document.sources} />
+          </div>
+        </section>
+      ) : null}
 
       <section className="max-w-4xl rounded-[28px] border border-[color:var(--border)] bg-[color:var(--surface)] px-6 py-8 md:px-8">
         <div className="eyebrow">FAQ</div>
@@ -268,3 +326,5 @@ export function DocumentRenderer({ document }: { document: DocumentPage }) {
     </div>
   );
 }
+
+

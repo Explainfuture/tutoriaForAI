@@ -93,6 +93,15 @@ export type DocumentLink = {
   slug: string[];
 };
 
+export type DocumentSourceKind = "paper" | "survey" | "official" | "benchmark";
+
+export type DocumentSource = {
+  title: string;
+  href: string;
+  kind: DocumentSourceKind;
+  note: string;
+};
+
 export type DocumentPage = {
   slug: string[];
   moduleId: string;
@@ -108,6 +117,7 @@ export type DocumentPage = {
   sections: DocumentSection[];
   faq: DocumentFaq[];
   related: DocumentLink[];
+  sources?: DocumentSource[];
 };
 
 export type CurriculumChapter = {

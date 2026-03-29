@@ -32,7 +32,7 @@ export default function HomePage() {
               快速入门
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--muted)]">
-              这套文档按学习路径组织内容，不按热词堆文章。你会从概念地图开始，逐步进入数学直觉、模型结构、训练过程、推理机制、RAG 和真实产品系统。
+              这套文档按学习路径组织内容，不按热词堆文章。你会先用向量、Embedding 和检索基础打底，再进入 RAG、评测和真实产品系统，也能看懂今天主流 AI 产品为什么越来越像完整系统，而不只是聊天框。
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href={getDocumentPath(firstLesson.slug)} className="nav-pill bg-[color:var(--accent)] text-white border-transparent">
@@ -49,8 +49,8 @@ export default function HomePage() {
             <ul className="mt-4 space-y-3 text-base leading-8 text-[color:var(--muted)]">
               <li>AI、机器学习、深度学习和大模型之间到底是什么关系。</li>
               <li>向量、Token、Embedding、Transformer、训练和推理如何前后连接。</li>
-              <li>RAG、向量数据库、评测、幻觉和成本为什么会出现在真实系统里。</li>
-              <li>Chatbot、Copilot、Agent 和 AI 产品技术栈应该如何分层理解。</li>
+              <li>为什么学 RAG 之前要先理解表示、检索、召回和重排这些基础。</li>
+              <li>为什么今天的豆包、ChatGPT 类产品会同时出现推理、工具、语音和工作流。</li>
             </ul>
             <div className="mt-6 grid gap-3 md:grid-cols-3">
               {[

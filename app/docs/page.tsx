@@ -22,7 +22,7 @@ export default function DocsOverviewPage() {
               教程总览
             </h1>
             <p className="mt-5 text-lg leading-8 text-[color:var(--muted)]">
-              全部内容已经按顺序排好。推荐从基础认知开始，依次进入数学与表示、模型结构、训练过程、推理、RAG、评测和产品工程视角。
+              全部内容已经按顺序排好。推荐从基础认知开始，依次进入数学与表示、模型结构、训练过程、推理，再先补 RAG 的表示与检索前置，最后进入评测和当下主流 AI 产品的工程视角。
             </p>
           </section>
 
